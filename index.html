@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kashmeera - Red Velvet Access ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #4a0404; 
+            --accent: #a4161a;  
+            --glow: #ff4d6d;    
+            --text: #fff0f3;    
+            --gold: #b89149; 
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background: radial-gradient(circle at center, #2d0505 0%, #000000 100%);
+            font-family: 'Montserrat', sans-serif; 
+            color: var(--text); 
+            overflow: hidden; 
+            height: 100vh;
+        }
+
+        /* Header & Progress */
+        .header { 
+            position: fixed; top: 0; width: 100%; padding: 20px; text-align: center; 
+            z-index: 100; background: rgba(0,0,0,0.6); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(164, 22, 26, 0.3);
+        }
+        .progress-bar-container { width: 60%; height: 4px; background: rgba(255,255,255,0.1); margin: 10px auto; border-radius: 10px; }
+        #main-progress { width: 12%; height: 100%; background: linear-gradient(to right, var(--accent), var(--glow)); transition: 1s ease; box-shadow: 0 0 10px var(--glow); }
+
+        /* Page System */
+        .page { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            display: none; flex-direction: column; justify-content: center; 
+            align-items: center; padding: 30px; text-align: center; 
+        }
+        .active-page { display: flex; animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; text-shadow: 0 0 15px var(--accent); }
+        p { font-size: 0.85rem; color: #d3d3d3; margin-top: 10px; line-height: 1.5; }
+        
+        input[type="text"] { 
+            padding: 15px; border: none; border-bottom: 2px solid var(--accent); 
+            background: transparent; text-align: center; width: 260px; 
+            margin-top: 20px; font-family: 'Montserrat'; outline: none; 
+            font-size: 1rem; color: white;
+        }
+
+        .btn { 
+            background: var(--accent); color: white; border: none; 
+            padding: 15px 45px; border-radius: 4px; cursor: pointer; 
+            letter-spacing: 2px; margin-top: 30px; font-size: 0.8rem; font-weight: 600;
+            text-transform: uppercase; transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(164, 22, 26, 0.4);
+        }
+
+        /* Tasks */
+        .promise-card { 
+            background: rgba(255, 255, 255, 0.05); padding: 20px; border: 1px solid rgba(255,255,255,0.1); 
+            margin: 10px; width: 280px; border-radius: 8px; cursor: pointer;
+        }
+        .promise-card.revealed { border-color: var(--glow); background: rgba(164, 22, 26, 0.2); }
+        
+        #love-slider { width: 250px; accent-color: var(--glow); margin-top: 30px; }
+        #no-btn { position: absolute; transition: 0.1s; }
+        #basket { position: absolute; bottom: 40px; font-size: 65px; touch-action: none; filter: drop-shadow(0 0 10px var(--glow)); }
+
+        .letter-wrap { 
+            max-width: 500px; background: rgba(15, 0, 0, 0.8); padding: 40px 30px; 
+            border: 1px solid var(--accent); max-height: 70vh; overflow-y: auto; text-align: left; border-radius: 12px;
+        }
+        .letter-text { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.8; color: var(--text); white-space: pre-line; }
+        .cursor { display: inline-block; width: 10px; height: 20px; background: var(--glow); animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <p style="font-size: 0.6rem; letter-spacing: 4px; color: var(--glow); text-transform: uppercase; font-weight: 600;">The Kashmeera Protocol // Red Velvet</p>
+        <div class="progress-bar-container"><div id="main-progress"></div></div>
+    </div>
+
+    <div id="page-1" class="page active-page">
+        <h1>Task 01: The Key</h1>
+        <p>Enter the secret code to access.</p>
+        <input type="text" id="t1-in" placeholder="CODE HERE">
+        <button class="btn" onclick="checkT1()">UNLOCK</button>
+    </div>
+
+    <div id="page-2" class="page">
+        <h1>Task 02: Memory Lane</h1>
+        <p>Nammal aadyam kandu muttiya aa sthalam?</p>
+        <input type="text" id="t2-in" placeholder="PLACE NAME">
+        <button class="btn" onclick="checkT2()">VERIFY</button>
+    </div>
+
+    <div id="page-3" class="page">
+        <h1>Task 03: The Promises</h1>
+        <p>Tap each card to read my promises.</p>
+        <div id="promises-container">
+            <div class="promise-card" onclick="revealP(this, 'Njan eppozhum ninte koode undakum.')">Tap to Decrypt...</div>
+            <div class="promise-card" onclick="revealP(this, 'Ninakku vishamam varumpol njan ninte oppam undakum.')">Tap to Decrypt...</div>
+            <div class="promise-card" onclick="revealP(this, 'Ninte aa chiri njan ennum kaakum.')">Tap to Decrypt...</div>
+        </div>
+        <button class="btn" id="p-next" style="display:none;" onclick="nextPage(4)">NEXT STAGE</button>
+    </div>
+
+    <div id="page-4" class="page">
+        <h1>Task 04: Heart Frequency</h1>
+        <p>Calibrate your love level to 100%.</p>
+        <input type="range" id="love-slider" min="0" max="100" value="0" oninput="updateSlider(this.value)">
+        <h2 id="slider-val" style="margin-top:20px; font-size: 3rem; color: var(--glow);">0%</h2>
+        <p id="vattu-status" style="color: var(--gold); font-weight: 600;"></p>
+        <button class="btn" id="s-next" style="display:none;" onclick="nextPage(5)">CONTINUE</button>
+    </div>
+
+    <div id="page-5" class="page">
+        <h1>Task 05: The Question</h1>
+        <p>Ente Valentine aayikoode Kashmeera?</p>
+        <div style="position: relative; height: 150px; width: 100%; margin-top: 40px;">
+            <button class="btn" onclick="nextPage(6)">YES! ❤️</button>
+            <button class="btn" id="no-btn" onmouseover="runAway()">NO</button>
+        </div>
+    </div>
+
+    <div id="page-6" class="page">
+        <h1>Task 06: Catch My Heart</h1>
+        <p>Catch 10 hearts to unlock the final letter.</p>
+        <h2 style="margin-top:10px; font-size: 2.5rem;"><span id="score">0</span> / 10</h2>
+        <div id="basket">🛒</div>
+    </div>
+
+    <div id="page-7" class="page">
+        <div class="letter-wrap">
+            <p style="color: var(--glow); font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 20px;">VALENTINE'S SPECIAL // 2026</p>
+            <div id="typed-letter" class="letter-text"></div><span class="cursor" id="cursor"></span>
+        </div>
+        <button class="btn" id="restart-btn" style="display:none; width: 100%;" onclick="location.reload()">Start Over ❤️</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const ANSWERS = { t1: "143", t2: "school" }; 
+        let score = 0;
+        let revealedPromises = 0;
+
+        function updateProgress(num) {
+            document.getElementById('main-progress').style.width = (num / 7 * 100) + "%";
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('page-' + num).classList.add('active-page');
+            updateProgress(num);
+            if(num === 6) startGame();
+            if(num === 7) startTyping();
+        }
+
+        function checkT1() {
+            if(document.getElementById('t1-in').value === ANSWERS.t1) nextPage(2);
+            else alert("Thettu aanu! Try again.");
+        }
+
+        function checkT2() {
+            if(document.getElementById('t2-in').value.toLowerCase().trim() === ANSWERS.t2) nextPage(3);
+            else alert("Ninakku ormayille? Hint: School.");
+        }
+
+        function revealP(el, text) {
+            if(!el.classList.contains('revealed')) {
+                el.innerText = text;
+                el.classList.add('revealed');
+                revealedPromises++;
+                if(revealedPromises === 3) document.getElementById('p-next').style.display = 'block';
+            }
+        }
+
+        function updateSlider(val) {
+            document.getElementById('slider-val').innerText = val + "%";
+            const status = document.getElementById('vattu-status');
+            if(val < 30) status.innerText = "Initializing Love...";
+            else if(val < 70) status.innerText = "Vattu Level Rising...";
+            else if(val < 100) status.innerText = "Maximum Kashmeera Cuteness!";
+            else {
+                status.innerText = "System Calibrated!";
+                document.getElementById('s-next').style.display = 'block';
+            }
+        }
+
+        function runAway() {
+            const btn = document.getElementById('no-btn');
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+        }
+
+        function startGame() {
+            const basket = document.getElementById('basket');
+            const move = (e) => {
+                let x = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                basket.style.left = (x - 35) + 'px';
+            };
+            window.addEventListener('mousemove', move);
+            window.addEventListener('touchmove', move);
+
+            const drop = setInterval(() => {
+                if(score >= 10) { 
+                    clearInterval(drop); 
+                    confetti(); 
+                    setTimeout(() => nextPage(7), 1000); 
+                    return; 
+                }
+                const h = document.createElement('div');
+                h.innerHTML = '❤️';
+                h.style.position = 'fixed';
+                h.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+                h.style.top = '-50px';
+                h.style.fontSize = '35px';
+                document.body.appendChild(h);
+
+                let fall = setInterval(() => {
+                    let top = parseInt(h.style.top);
+                    h.style.top = (top + 6) + "px";
+                    let b = basket.getBoundingClientRect();
+                    let hr = h.getBoundingClientRect();
+                    if(hr.bottom >= b.top && hr.left >= b.left && hr.right <= b.right) {
+                        score++; 
+                        document.getElementById('score').innerText = score;
+                        h.remove(); 
+                        clearInterval(fall);
+                    }
+                    if(top > window.innerHeight) { h.remove(); clearInterval(fall); }
+                }, 20);
+            }, 800);
+        }
+
+        function startTyping() {
+            const text = `Ente ponnu Kashmeera,
+
+            Nee ee ellaa tasks-um successfully finish cheythu. Ithu ninakku vendi maatram undakkiyathaanu.
+
+            Ninte aa kannukalil njan nokuumpol, enikku entho oru prathyeka attraction aanu. Athile aa thilakkavum, njan nokki nilkkumpol kittunna aa oru calmness... athu enikku mathram ullathaanu ennu karuthaan aanu enikku ishtam.
+
+            Pinne ninte aa chiri... ninte pallile aa kambi koodi kaanumbol enthu cuteness aanu ennariyo? Oro thavanayu nee chirikkumpol athu kaanan nalla resham aanu. That is my favorite view in the whole world.
+
+            Njan pala karyangalum ninnodu parayaarilla, pakshe sathyam paranjaal nee illaatha oru divasathe patti enikku chinthikkaan polum pattilla. 
+
+            I love you more than anything, Kashmeera. 
+            Happy Valentine's Day, ente ponne!`;
+
+            let i = 0;
+            const target = document.getElementById('typed-letter');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 40);
+                    const wrap = document.querySelector('.letter-wrap');
+                    wrap.scrollTop = wrap.scrollHeight;
+                } else {
+                    document.getElementById('cursor').style.display = 'none';
+                    document.getElementById('restart-btn').style.display = 'block';
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html> 
